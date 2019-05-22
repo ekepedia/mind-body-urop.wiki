@@ -34,3 +34,30 @@ the start time file should be a `.txt` with a single line containing the start t
 ```
 
 _Note: you *must* include the trailing zeros for Matlab to parse this as a valid time. For example, `12:27:51` would not be valid._
+
+## Plotting EDA Data
+
+Because the EDA data is zero-padded, plotting the data is as simple as follows:
+
+```javascript
+figure;
+hold on
+plot(left_eda)
+plot(right_eda)
+hold off
+```
+
+This will plot the EDA data with time since the start of the trial on the x-axis. If you would like timestamps, contruct a time vector with the `indextotime(index, start, dt)` function. Remember that you need to convert the `char` timestamps into `datetime` timestamps in order to plot them. This is simple with the `datetime()` function. See below for an example:
+
+```javascript
+N = length(left_eda);
+Tvec = indextotime(1:N, global_start_time, left_eda_dt);
+Tvec = datetime(Tvec);
+
+figure;
+hold on
+plot(Tvec, left_eda)
+plot(Tvec, right_eda)
+hold off
+```
+
