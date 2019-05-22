@@ -61,3 +61,15 @@ plot(Tvec, right_eda)
 hold off
 ```
 
+## Saving Figures
+
+```
+f = figure;
+name = sprintf("P01 Left EDA Data");
+figfilename = sprintf("plots/%s.jpg", name);
+
+plot(left_eda);
+
+scaleFigure(f, 1.2, 1.2);
+saveFig(f, figfilename, SAVE);
+```
