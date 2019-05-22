@@ -63,7 +63,11 @@ hold off
 
 ## Saving Figures
 
-```
+There are a couple functions available to streamline the figure saving process. `scaleFigure(f, x, y)` accepts the current figure and scales it in the set directions. For example, `scaleFigure(f, 2, 1.5)` scales the figure 200% in the x-direction and 150% in the y-direction. `saveFig(f, filename, save?)` accepts a figure and filename as well as a boolean that says whether it should be saved or not. This allows you to set a global variable for the file to disable all saving which removes the needs to comment this code out. Below is an example usage:
+
+```javascript
+SAVE = 1
+
 f = figure;
 name = sprintf("P01 Left EDA Data");
 figfilename = sprintf("plots/%s.jpg", name);
